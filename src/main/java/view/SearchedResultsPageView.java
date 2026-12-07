@@ -118,7 +118,9 @@ public class SearchedResultsPageView extends JPanel implements ActionListener, S
             results = new String[0][];
         }
 
-        //results returned in the form of {movie title, description, movie title, release date, poster path, movie ID}
+        //results returned in the form of
+        // {movie title, description, movie title,
+        // release date, poster path, movie ID}
 
         for (String[] data: results) {
             int movieId = Integer.parseInt(data[3]);
@@ -136,8 +138,10 @@ public class SearchedResultsPageView extends JPanel implements ActionListener, S
                 int targetWidth = 200;
                 int targetHeight = 300;
 
-
-                Image scaledImage = poster.getScaledInstance(targetWidth, targetHeight, Image.SCALE_SMOOTH);
+                Image scaledImage = poster.getScaledInstance(
+                        targetWidth,
+                        targetHeight,
+                        Image.SCALE_SMOOTH);
 
 
                 ImageIcon icon = new ImageIcon(scaledImage);
@@ -261,7 +265,8 @@ public class SearchedResultsPageView extends JPanel implements ActionListener, S
                 }
         );
 
-        searchInputField.getDocument().addDocumentListener(new DocumentListener() {
+        searchInputField.getDocument().addDocumentListener(
+                new DocumentListener() {
             private void documentListenerHelper() {
                 final SearchState currentState = searchedViewModel.getState();
                 currentState.setTitle(searchInputField.getText());
@@ -327,7 +332,7 @@ public class SearchedResultsPageView extends JPanel implements ActionListener, S
     }
 
     /**
-     * The action to be performed when watchlist button clicked
+     * The action to be performed when watchlist button clicked.
      * @param action the action to be performed
      */
     public void onOpenWatchlist(final Runnable action) {
@@ -335,7 +340,7 @@ public class SearchedResultsPageView extends JPanel implements ActionListener, S
     }
 
     /**
-     * sets the username
+     * Sets the username.
      * @param newUsername the user's username
      */
     public void setUsername(final String newUsername) {
@@ -343,7 +348,7 @@ public class SearchedResultsPageView extends JPanel implements ActionListener, S
     }
 
     /**
-     * sets the search controller
+     * Sets the search controller.
      * @param newSearchController the search controller
      */
     public void setSearchController(final SearchController newSearchController) {
@@ -351,7 +356,7 @@ public class SearchedResultsPageView extends JPanel implements ActionListener, S
     }
 
     /**
-     * Sets the reviews and comments controller
+     * Sets the reviews and comments controller.
      * @param newReviewsController the reviews and comments controller
      */
     public void setCommentsAndRatingsController(
@@ -360,7 +365,7 @@ public class SearchedResultsPageView extends JPanel implements ActionListener, S
     }
 
     /**
-     * Ses the movie detail controller
+     * Sets the movie detail controller.
      * @param newMovieDetailController the movie detail controller
      */
     public void setMovieDetailController(
@@ -369,7 +374,7 @@ public class SearchedResultsPageView extends JPanel implements ActionListener, S
     }
 
     /**
-     * Sets the manage watch list controller
+     * Sets the manage watch list controller.
      * @param newManageWatchlistController the manage watch list controller
      */
     public void setManageWatchlistController(
@@ -378,7 +383,7 @@ public class SearchedResultsPageView extends JPanel implements ActionListener, S
     }
 
     /**
-     * The action to perform when the logout button is clicked
+     * The action to perform when the logout button is clicked.
      * @param action performed
      */
     public void onLogout(final Runnable action) {

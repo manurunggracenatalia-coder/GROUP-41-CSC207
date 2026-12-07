@@ -9,12 +9,12 @@ import use_case.Search.SearchInputData;
 public class SearchController {
 
     /**
-     * the searchInteractor
+     * The searchInteractor.
      */
     private final SearchInputBoundary searchInteractor;
 
     /**
-     * the constructor of the class
+     * The constructor of the class.
      * @param newSearchInteractor the newSearchInteractor
      * to set the instance variable
      */

@@ -6,17 +6,17 @@ package interface_adapter.search;
 public class SearchState {
 
     /**
-     * the outputMovieData
+     * The outputMovieData.
      */
     private String[][] outputMovieData;
 
     /**
-     * the search error
+     * The search error.
      */
     private String searchError;
 
     /**
-     * the title
+     * The title.
      */
     private String title = "";
 

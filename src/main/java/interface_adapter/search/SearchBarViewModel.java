@@ -24,7 +24,7 @@ public class SearchBarViewModel {
     private SearchState state = new SearchState();
 
     /**
-     * returns the current view state
+     * Returns the current view state.
      * @return the current state
      */
     public SearchState getState() {
@@ -32,7 +32,7 @@ public class SearchBarViewModel {
     }
 
     /**
-     * Sets the current view state
+     * Sets the current view state.
      * @param newState the new search state
      */
     public void setState(final SearchState newState) {
@@ -40,7 +40,7 @@ public class SearchBarViewModel {
     }
 
     /**
-     * Adds a listener to the list of view model listeners
+     * Adds a listener to the list of view model listeners.
      * @param listener the listener to add to listeners
      */
     public void addListener(final SearchViewModelListener listener) {
@@ -48,7 +48,7 @@ public class SearchBarViewModel {
     }
 
     /**
-     * notifies the listeners a change in state
+     * Notifies the listeners a change in state.
      */
     public void notifyStateChanged() {
         for (SearchViewModelListener listener : listeners) {

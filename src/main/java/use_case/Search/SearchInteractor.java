@@ -23,7 +23,7 @@ public class SearchInteractor implements SearchInputBoundary {
     private final SearchOutputBoundary searchPresenter;
 
     /**
-     * Class constructor
+     * Class constructor.
      * @param searchDataAccessInterface the SearchMovieDataAccessInterface
      * @param searchOutputBoundary the SearchOutputBoundary (Presenter)
      */
@@ -36,7 +36,7 @@ public class SearchInteractor implements SearchInputBoundary {
     }
 
     /**
-     * executes the core logic of use case using the input data passed in
+     * Executes the core logic of use case using the input data passed in.
      * @param searchInputData the input data
      */
     @Override
@@ -83,8 +83,8 @@ public class SearchInteractor implements SearchInputBoundary {
     }
 
     /**
-     * converts the obtained list of movies, into appropriate String[][]
-     * format to be so that it can effectively be converted into output data
+     * Converts the obtained list of movies, into appropriate String[][]
+     * format to be so that it can effectively be converted into output data.
      * @param movies a list of movies
      * @return a String[][] of the output list
      */

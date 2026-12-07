@@ -1,4 +1,4 @@
-package SearchUseCaseTests;
+package searchUseCaseTests;
 
 import data_access.MovieDataAccessObject;
 import org.jetbrains.annotations.NotNull;
@@ -10,6 +10,25 @@ import java.util.List;
 import static org.junit.jupiter.api.Assertions.*;
 
 class SearchTest {
+    /**
+     * Index value of name.
+     */
+    private final int name = 0;
+
+    /**
+     * Index value of release date.
+     */
+    private final int releaseDate = 2;
+
+    /**
+     * Index value of poster path.
+     */
+    private final int posterPath = 4;
+
+    /**
+     * Index value of movie ID.
+     */
+    private final int movieID = 3;
 
     @Test
     void successTest() {
@@ -24,12 +43,13 @@ class SearchTest {
         String[][] outputList = new String[moviesOutputList.size()][];
         int index = 0;
         //{name, release date, poster path, movie id}
+
         for (String[] movie: moviesOutputList) {
             outputList[index] = new String[]{
-                    movie[0],
-                    movie[2],
-                    "https://image.tmdb.org/t/p/w500" + movie[4],
-                    movie[3]};
+                    movie[name],
+                    movie[releaseDate],
+                    "https://image.tmdb.org/t/p/w500" + movie[posterPath],
+                    movie[movieID]};
             index++;
         }
 
@@ -114,7 +134,8 @@ class SearchTest {
             }
 
             @Override
-            public void prepareFailView(final String error) {
+            public void prepareFailView(
+                    final String error) {
                 assertEquals("Please enter a valid movie title", error);
             }
         };

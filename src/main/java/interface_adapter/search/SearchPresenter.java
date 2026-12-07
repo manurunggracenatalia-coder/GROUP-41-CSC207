@@ -10,22 +10,22 @@ import use_case.Search.SearchOutputData;
 public class SearchPresenter implements SearchOutputBoundary {
 
     /**
-     * the searchBarViewModel
+     * The searchBarViewModel.
      */
     private final SearchBarViewModel searchBarViewModel;
 
     /**
-     * the searchedViewModel
+     * The searchedViewModel.
      */
     private final SearchedViewModel searchedViewModel;
 
     /**
-     * the viewManagerModel
+     * The viewManagerModel.
      */
     private final ViewManagerModel viewManagerModel;
 
     /**
-     * The constructor of the class
+     * The constructor of the class.
      * @param newViewManagerModel is the viewManagerModel
      * @param newSearchBarViewModel is the searchBarViewModel
      * @param newSearchedViewModel is the searchedViewModel

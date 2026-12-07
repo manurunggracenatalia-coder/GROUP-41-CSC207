@@ -249,43 +249,53 @@ a movie title, any information about the movie (title, release year, description
 ### UML Class Diagram
 Search Use Case:
 
-<img src="/Users/mehalpatel/Desktop/Search.png"/>
+<img width="838" height="553" alt="Search" src="https://github.com/user-attachments/assets/01bf6994-1c51-46f6-be48-0330947920df" />
+
 
 Comments and Ratings Use Case:
 
-<img src="/Users/mehalpatel/Downloads/Comments and ratings.png"/>
+<img width="1600" height="798" alt="Comments and ratings" src="https://github.com/user-attachments/assets/cad5f250-d4e8-40ec-946e-ae5cad5c5242" />
+
 
 View Watchlist Use Case:
 
-<img src="/Users/mehalpatel/Downloads/display watchlist.png"/>
+<img width="1600" height="898" alt="display watchlist" src="https://github.com/user-attachments/assets/29ff4fc7-12a4-4d1a-9f30-4c28156f3721" />
+
 
 Manage Watchlist Use Case:
 
-<img src="/Users/mehalpatel/Downloads/Manage Watchlist.png"/>
+<img width="1600" height="943" alt="Manage Watchlist" src="https://github.com/user-attachments/assets/dfdf93cd-7982-41c8-882d-fb981f1e10cb" />
+
 
 View Details Use Case:
 
-<img src="/Users/mehalpatel/Desktop/View Details.png"/>
+<img width="855" height="554" alt="View Details" src="https://github.com/user-attachments/assets/75984902-c211-4c78-8757-da661a5c91bb" />
+
 
 Favorite Use Case:
 
-<img src="/Users/mehalpatel/Desktop/Favourite .png"/>
+<img width="909" height="538" alt="Favourite " src="https://github.com/user-attachments/assets/100c9a79-c047-4767-a71d-ab99eb55db56" />
+
 
 Login Use Case:
 
-<img src="/Users/mehalpatel/Desktop/login.png"/>
+<img width="805" height="497" alt="login" src="https://github.com/user-attachments/assets/18a48e7f-a98a-43ce-bbff-b0ae3385d9b1" />
+
 
 logout Use Case:
 
-<img src="/Users/mehalpatel/Desktop/logout.png"/>
+<img width="837" height="350" alt="logout" src="https://github.com/user-attachments/assets/c5d32c9a-41a1-4c90-9c62-d845058c6d38" />
+
 
 Signup Use Case:
 
-<img src="/Users/mehalpatel/Desktop/Sign up.png"/>
+<img width="905" height="605" alt="Sign up" src="https://github.com/user-attachments/assets/2a31e5e4-e1c4-494e-a7f5-9c103dd2cb9a" />
+
 
 Poster Use Case:
 
-![](/Users/mehalpatel/Desktop/Poster use case.png)
+<img width="983" height="586" alt="Poster use case" src="https://github.com/user-attachments/assets/a0b11bad-12b8-45bc-ae70-19ccab148233" />
+
 
 
 ## Sequence Diagrams

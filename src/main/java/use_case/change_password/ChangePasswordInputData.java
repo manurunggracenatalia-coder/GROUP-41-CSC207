@@ -1,17 +1,48 @@
+
 package use_case.change_password;
 
+/**
+ * Contains the information submitted for a password change request.
+ */
 public class ChangePasswordInputData {
+
+    /**
+     * The username of the account.
+     */
     private final String username;
+
+    /**
+     * The new password for the account.
+     */
     private final String password;
 
-    public ChangePasswordInputData(String username, String password){
-        this.username = username;
-        this.password = password;
+    /**
+     * Creates input data for a password change request.
+     *
+     * @param inputUsername the username of the account
+     * @param inputPassword the new password
+     */
+    public ChangePasswordInputData(final String inputUsername,
+                                   final String inputPassword) {
+        this.username = inputUsername;
+        this.password = inputPassword;
     }
-    public String getUsername(){
+
+    /**
+     * Returns the username of the account.
+     *
+     * @return the account username
+     */
+    public String getUsername() {
         return username;
     }
-    public String getPassword(){
+
+    /**
+     * Returns the new password.
+     *
+     * @return the new password
+     */
+    public String getPassword() {
         return password;
     }
 }

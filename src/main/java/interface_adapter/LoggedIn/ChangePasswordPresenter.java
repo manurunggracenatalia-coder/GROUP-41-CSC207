@@ -31,7 +31,7 @@ public class ChangePasswordPresenter
      * @param outputData the successful use case response
      */
     @Override
-    public void PrepareSuccessView(
+    public void prepareSuccessView(
             final ChangePasswordOutputData outputData) {
         loggedInViewModel.getState().setPassword("");
         loggedInViewModel.getState().setPasswordError(null);
@@ -44,7 +44,7 @@ public class ChangePasswordPresenter
      * @param error the message describing the failure
      */
     @Override
-    public void PrepareFailView(final String error) {
+    public void prepareFailView(final String error) {
         loggedInViewModel.getState().setPasswordError(error);
         loggedInViewModel.notifyPasswordChangeUpdate();
     }

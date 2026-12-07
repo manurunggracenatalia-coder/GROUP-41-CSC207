@@ -35,6 +35,7 @@ public class GetMovieData {
      * The class constructor
      * @param apiToken the api token
      */
+
     public GetMovieData(final String apiToken) {
         if (apiToken == null || apiToken.isBlank()) {
             throw new IllegalArgumentException(

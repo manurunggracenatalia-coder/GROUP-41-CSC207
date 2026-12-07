@@ -33,75 +33,96 @@ class SearchTest {
             index++;
         }
 
-        // This creates a successPresenter that tests whether the test case is as we expect.
-        SearchInputBoundary interactor = getSearchInputBoundary(outputList, searchMovieDataAccessInterface);
+        // This creates a successPresenter that tests
+        // whether the test case is as we expect.
+        SearchInputBoundary interactor
+                = getSearchInputBoundary(
+                        outputList,
+                searchMovieDataAccessInterface);
         interactor.execute(inputData);
     }
 
     @NotNull
     private static SearchInputBoundary getSearchInputBoundary(
-            String[][] outputList, SearchMovieDataAccessInterface searchMovieDataAccessInterface) {
+            final String[][] outputList,
+            final SearchMovieDataAccessInterface
+                    searchMovieDataAccessInterface) {
         SearchOutputBoundary successPresenter = new SearchOutputBoundary() {
             @Override
-            public void prepareSuccessView(SearchOutputData searchResults) {
+            public void prepareSuccessView(
+                    final SearchOutputData searchResults) {
                 assertArrayEquals(searchResults.getOutputList(), outputList);
             }
 
             @Override
-            public void prepareFailView(String error) {
+            public void prepareFailView(final String error) {
                 fail("Use case failure is unexpected.");
             }
         };
 
-        return new SearchInteractor(searchMovieDataAccessInterface, successPresenter);
+        return new SearchInteractor(
+                searchMovieDataAccessInterface,
+                successPresenter);
     }
 
 
     @Test
     void failureMovieDoesNotExist() {
         SearchInputData inputData = new SearchInputData("_");
-        SearchMovieDataAccessInterface searchMovieDataAccessInterface = new MovieDataAccessObject();
+        SearchMovieDataAccessInterface searchMovieDataAccessInterface
+                = new MovieDataAccessObject();
 
 
-        // This creates a presenter that tests whether the test case is as we expect.
-        SearchOutputBoundary failurePresenter = new SearchOutputBoundary(){
+        // This creates a presenter that tests
+        // whether the test case is as we expect.
+        SearchOutputBoundary failurePresenter = new SearchOutputBoundary() {
             @Override
-            public void prepareSuccessView(SearchOutputData searchResults){
+            public void prepareSuccessView(
+                    final SearchOutputData searchResults) {
                 // this should never be reached since the test case should fail
                 fail("Use case success is unexpected.");
             }
 
             @Override
-            public void prepareFailView(String error) {
+            public void prepareFailView(final String error) {
                 assertEquals("No Movies Found!", error);
             }
         };
 
-        SearchInputBoundary interactor = new SearchInteractor(searchMovieDataAccessInterface, failurePresenter);
+        SearchInputBoundary interactor
+                = new SearchInteractor(
+                        searchMovieDataAccessInterface,
+                failurePresenter);
         interactor.execute(inputData);
     }
 
     @Test
     void blankTitleDoesNotExist() {
         SearchInputData inputData = new SearchInputData(" ");
-        SearchMovieDataAccessInterface searchMovieDataAccessInterface = new MovieDataAccessObject();
+        SearchMovieDataAccessInterface searchMovieDataAccessInterface
+                = new MovieDataAccessObject();
 
 
-        // This creates a presenter that tests whether the test case is as we expect.
-        SearchOutputBoundary failurePresenter = new SearchOutputBoundary(){
+        // This creates a presenter that tests
+        // whether the test case is as we expect.
+        SearchOutputBoundary failurePresenter = new SearchOutputBoundary() {
             @Override
-            public void prepareSuccessView(SearchOutputData searchResults){
+            public void prepareSuccessView(
+                    final SearchOutputData searchResults) {
                 // this should never be reached since the test case should fail
                 fail("Use case success is unexpected.");
             }
 
             @Override
-            public void prepareFailView(String error) {
+            public void prepareFailView(final String error) {
                 assertEquals("Please enter a valid movie title", error);
             }
         };
 
-        SearchInputBoundary interactor = new SearchInteractor(searchMovieDataAccessInterface, failurePresenter);
+        SearchInputBoundary interactor
+                = new SearchInteractor(
+                        searchMovieDataAccessInterface,
+                        failurePresenter);
         interactor.execute(inputData);
     }
 

@@ -8,34 +8,27 @@ import okhttp3.Response;
 import java.io.IOException;
 
 /**
- * The main class which makes the relevant API
- * calls to the TMDB database based on each use case's relevant
- * API url required
+ * Makes API calls to the TMDB database based on the
+ * endpoint required by each use case.
  */
-
 public class GetMovieData {
 
-    /**
-     * the base URL for the API call
-     */
+    /** The base URL for the API call. */
     private static final String BASE_URL =
             "https://api.themoviedb.org/3/";
 
-    /**
-     * The OkHttpClient of the program
-     */
+    /** The HTTP client used to execute API requests. */
     private final OkHttpClient client;
 
-    /**
-     * The token
-     */
+    /** The TMDB API access token. */
     private final String token;
 
     /**
-     * The class constructor
-     * @param apiToken the api token
+     * Creates a GetMovieData instance.
+     *
+     * @param apiToken the API token
+     * @throws IllegalArgumentException if the token is missing
      */
-
     public GetMovieData(final String apiToken) {
         if (apiToken == null || apiToken.isBlank()) {
             throw new IllegalArgumentException(
@@ -47,11 +40,12 @@ public class GetMovieData {
     }
 
     /**
-     * Creates an API request based on endpoint
-     * URL and returns the relevant String data retrieved
-     * @param endpoint the relevant API call end url
-     * @return the string format of API Call
-     *         retrieved data
+     * Creates an API request based on the endpoint URL
+     * and returns the retrieved data.
+     *
+     * @param endpoint the API endpoint
+     * @return the retrieved API data as a string
+     * @throws IOException if the API request fails
      */
     public String get(final String endpoint) throws IOException {
 
@@ -67,13 +61,15 @@ public class GetMovieData {
     }
 
     /**
-     * Returns the String representation of the
-     * JSON retrieved from the API call made
+     * Returns the string representation of the JSON
+     * retrieved from the API request.
+     *
      * @param request the API request
-     * @return the string format of API Call
-     * retrieved data
+     * @return the retrieved API data as a string
+     * @throws IOException if the request fails or the body is empty
      */
-    private String executeRequest(final Request request) throws IOException {
+    private String executeRequest(final Request request)
+            throws IOException {
         try (Response response =
                      client.newCall(request).execute()) {
 

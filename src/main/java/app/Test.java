@@ -10,9 +10,29 @@ import view.SearchedResultsPageView;
 import javax.swing.*;
 import java.awt.*;
 
-public class test {
+/**
+ * Provides a graphical interface for manual testing.
+ */
+public final class Test {
 
-    public static void main(String[] args) {
+    /** Width of the test window. */
+    private static final int FRAME_WIDTH = 1000;
+
+    /** Height of the test window. */
+    private static final int FRAME_HEIGHT = 700;
+
+    /**
+     * Prevents instantiation of this utility class.
+     */
+    private Test() {
+    }
+
+    /**
+     * Launches the graphical interface for manual testing.
+     *
+     * @param args command-line arguments
+     */
+    public static void main(final String[] args) {
 
         SwingUtilities.invokeLater(() -> {
 
@@ -69,18 +89,13 @@ public class test {
                     new SearchPageView(searchBarViewModel);
 
             SearchedResultsPageView resultsPage =
-                    new SearchedResultsPageView(
-                            searchedViewModel
-                    );
+                    new SearchedResultsPageView(searchedViewModel);
 
             // Create main window
             JFrame frame = new JFrame("Flicksy GUI Test");
 
-            frame.setDefaultCloseOperation(
-                    JFrame.EXIT_ON_CLOSE
-            );
-
-            frame.setSize(1000, 700);
+            frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+            frame.setSize(FRAME_WIDTH, FRAME_HEIGHT);
             frame.setLocationRelativeTo(null);
 
             // Set up CardLayout

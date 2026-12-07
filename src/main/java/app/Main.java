@@ -4,18 +4,24 @@ package app;
 import javax.swing.*;
 
 /**
- * Starts the Flicksy application with its configured use cases
+ * Starts the Flicksy application with its configured use cases.
  */
-
-public class Main {
+public final class Main {
 
     /**
-     * Starts the application on the event dispatch thread and registers the favorites gallery
-     * with the same login session and search results as the other use cases.
+     * Prevents instantiation of this utility class.
+     */
+    private Main() {
+    }
+
+    /**
+     * Starts the application on the event dispatch thread and
+     * registers the favorites gallery with the same login session
+     * and search results as the other use cases.
+     *
      * @param args command-line arguments
      */
-
-    public static void main(String[] args) {
+    public static void main(final String[] args) {
         SwingUtilities.invokeLater(() -> {
             AppBuilder builder = new AppBuilder();
 

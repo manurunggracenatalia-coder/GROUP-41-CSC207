@@ -6,7 +6,7 @@ package use_case.Search;
 public class SearchInputData {
 
     /**
-     * The title of the movie
+     * The title of the movie for input data
      */
     private final String title;
 

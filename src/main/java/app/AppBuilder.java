@@ -62,37 +62,61 @@ import javax.swing.*;
 import java.awt.*;
 
 /**
- * Assembles Flicksy views, controllers, interactors, presenters, and data access objects
+ * Assembles Flicksy views, controllers, interactors, presenters, and data
+ * access objects.
  */
 
 public class AppBuilder {
+    /** Manages navigation between views. */
     private final CardLayout cardLayout = new CardLayout();
+    /** Contains the application views. */
     private final JPanel views = new JPanel(cardLayout);
+    /** Manages the currently displayed view. */
     private final ViewManagerModel viewManagerModel = new ViewManagerModel();
 
-    private final UserDataAccessObject userDataAccess = new UserDataAccessObject();
+    /** Provides access to user data. */
+    private final UserDataAccessObject userDataAccess =
+            new UserDataAccessObject();
+    /** Creates user entities. */
     private final UserFactory userFactory = new UserFactory();
+    /** Name of the favorites view. */
     private static final String FAVORITES_CARD = "favorites";
-    private final Map<Integer, FavoritesPageView.MovieInfo> favoriteMovies = new ConcurrentHashMap<>();
+    /** Stores movie information for the favorites view. */
+    private final Map<Integer, FavoritesPageView.MovieInfo> favoriteMovies =
+            new ConcurrentHashMap<>();
+    /** Provides access to movie details. */
     private MovieDetailDataAccessObject movieDetails;
+    /** Displays the user's favorite movies. */
     private FavoritesPageView favoritesPage;
+    /** Handles the action of adding a favorite movie. */
     private BiFunction<Integer, String, String> addFavorite;
+    /** Displays movie search results. */
     private SearchedResultsPageView resultView;
+    /** Controller for the movie detail use case. */
     private DetailController movieDetailController;
+    /** Controller for managing the watchlist. */
     private ManageWatchlistController manageWatchlistController;
+    /** Controller for displaying the watchlist. */
     private DisplayWatchlistController displayWatchlistController;
+    /** Stores the view to return to from the watchlist. */
     private String watchlistReturnView = SearchBarViewModel.VIEW_NAME;
+    /** Controller for the logout use case. */
     private LogoutController logoutController;
+    /** Controller for the comments and ratings use case. */
     private CommentsAndRatingsController reviewsController;
 
     //view models
+    /** View model for the login use case. */
     private final LoginViewModel loginViewModel = new LoginViewModel();
+    /** View model for the signup use case. */
     private final SignupViewModel signupViewModel = new SignupViewModel();
+    /** Displays the login page. */
     private LoginView loginView;
+    /** Stores the logged-in user state. */
     private final LoggedInViewModel loggedInViewModel = new LoggedInViewModel();
 
     /**
-     * Creates an AppBuilder and connects navigation to the card layout
+     * Creates an AppBuilder and connects navigation to the card layout.
      */
     public AppBuilder() {
         viewManagerModel.addListener(() -> {
@@ -105,8 +129,10 @@ public class AppBuilder {
      * @return this builder for chaining additional configuration methods
      */
     public AppBuilder addSignupUseCase() {
-        SignupPresenter presenter = new SignupPresenter(viewManagerModel, signupViewModel, loginViewModel);
-        SignupInputBoundary interactor = new SignupInteractor(userDataAccess, presenter, userFactory);
+        SignupPresenter presenter = new SignupPresenter(viewManagerModel,
+                signupViewModel, loginViewModel);
+        SignupInputBoundary interactor = new SignupInteractor(userDataAccess,
+                presenter, userFactory);
         SignupController controller = new SignupController(interactor);
         SignupView signupView = new SignupView(signupViewModel);
         signupView.setSignupController(controller);
@@ -115,29 +141,31 @@ public class AppBuilder {
     }
 
     /**
-     * Creates and registers the Login view
+     * Creates and registers the Login view.
      * @return this builder for chaining additional configuration methods
      */
-    public AppBuilder addLoginView(){
+    public AppBuilder addLoginView() {
         loginView = new LoginView(loginViewModel, viewManagerModel);
-        views.add(loginView,LoginViewModel.VIEW_NAME);
+        views.add(loginView, LoginViewModel.VIEW_NAME);
         return this;
     }
 
     /**
-     * wires the Login Use Case to the login view
+     * wires the Login Use Case to the login view.
      * @return this builder for chaining additional configuration methods
      */
-    public AppBuilder addLoginUseCase(){
-        LoginPresenter presenter = new LoginPresenter(viewManagerModel, loggedInViewModel, loginViewModel);
-        LoginInputBoundary interactor = new LoginInteractor(userDataAccess, presenter);
+    public AppBuilder addLoginUseCase() {
+        LoginPresenter presenter = new LoginPresenter(viewManagerModel,
+                loggedInViewModel, loginViewModel);
+        LoginInputBoundary interactor = new LoginInteractor(userDataAccess,
+                presenter);
         LoginController controller = new LoginController(interactor);
         loginView.setLoginController(controller);
         return this;
     }
 
     /**
-     * wires the Search Use Case and search result views
+     * wires the Search Use Case and search result views.
      * @return this builder for chaining additional configuration methods
      */
     public AppBuilder addSearchUseCase() {
@@ -149,10 +177,12 @@ public class AppBuilder {
         MovieDataAccessObject dataAccess = new MovieDataAccessObject();
 
         //presenter
-        SearchPresenter presenter = new SearchPresenter(viewManagerModel, searchViewModel, searchedViewModel);
+        SearchPresenter presenter = new SearchPresenter(viewManagerModel,
+                searchViewModel, searchedViewModel);
 
         //interactor
-        SearchInputBoundary interactor = new SearchInteractor(dataAccess, presenter);
+        SearchInputBoundary interactor = new SearchInteractor(dataAccess,
+                presenter);
 
         //controller
         SearchController controller = new SearchController(interactor);
@@ -161,8 +191,10 @@ public class AppBuilder {
         SearchPageView searchView = new SearchPageView(searchViewModel);
         searchView.setSearchController(controller);
         searchView.onLogout(() -> logoutController.execute());
-        searchView.onOpenWatchlist(() -> openWatchlist(SearchBarViewModel.VIEW_NAME));
-        searchView.onOpenFavorites(() -> openFavorites(SearchBarViewModel.VIEW_NAME));
+        searchView.onOpenWatchlist(() -> openWatchlist(
+                SearchBarViewModel.VIEW_NAME));
+        searchView.onOpenFavorites(() -> openFavorites(
+                SearchBarViewModel.VIEW_NAME));
         views.add(searchView, SearchBarViewModel.VIEW_NAME);
 
         //display search result
@@ -172,18 +204,27 @@ public class AppBuilder {
                     if (resultView != null) {
                         views.remove(resultView);
                     }
-                    for (String[] movie : searchedViewModel.getState().getOutputMovieData()) {
-                        favoriteMovies.put(Integer.parseInt(movie[3]), new FavoritesPageView.MovieInfo(movie[0], movie[2]));
+                    for (String[] movie :
+                            searchedViewModel.getState().getOutputMovieData()) {
+                        favoriteMovies.put(Integer.parseInt(movie[3]),
+                                new FavoritesPageView.MovieInfo(movie[0],
+                                        movie[2]));
                     }
-                    resultView = SearchedResultsPageView.withFavoriteAction(searchedViewModel, addFavorite);
-                    resultView.onLogout(()->logoutController.execute());
-                    resultView.onOpenFavorites(() -> openFavorites(SearchedViewModel.VIEW_NAME));
+                    resultView = SearchedResultsPageView.withFavoriteAction(
+                            searchedViewModel, addFavorite);
+                    resultView.onLogout(() -> logoutController.execute());
+                    resultView.onOpenFavorites(() -> openFavorites(
+                            SearchedViewModel.VIEW_NAME));
                     resultView.setSearchController(controller);
                     resultView.setMovieDetailController(movieDetailController);
-                    resultView.setCommentsAndRatingsController(reviewsController);
-                    resultView.setManageWatchlistController(manageWatchlistController);
-                    resultView.setUsername(loggedInViewModel.getState().getUsername());
-                    resultView.onOpenWatchlist(() -> openWatchlist(SearchedViewModel.VIEW_NAME));
+                    resultView.setCommentsAndRatingsController(
+                            reviewsController);
+                    resultView.setManageWatchlistController(
+                            manageWatchlistController);
+                    resultView.setUsername(
+                            loggedInViewModel.getState().getUsername());
+                    resultView.onOpenWatchlist(() -> openWatchlist(
+                            SearchedViewModel.VIEW_NAME));
 
                     views.add(resultView, SearchedViewModel.VIEW_NAME);
                     cardLayout.show(views, SearchedViewModel.VIEW_NAME);
@@ -192,19 +233,22 @@ public class AppBuilder {
                     views.repaint();
                 });
             }
-        }); return this;
+        });
+        return this;
     }
 
     /**
-     * Wires Movie Details retrieval and its popup view
+     * Wires Movie Details retrieval and its popup view.
      * @return this builder for chaining additional configuration methods
      */
-    public AppBuilder addMovieDetailUseCase(){
+    public AppBuilder addMovieDetailUseCase() {
         DetailViewModel viewModel = new DetailViewModel();
-        DetailPresenter presenter = new DetailPresenter(viewManagerModel, viewModel);
+        DetailPresenter presenter = new DetailPresenter(viewManagerModel,
+                viewModel);
         GetMovieData api = new GetMovieData(System.getenv("TMDB_ACCESS_TOKEN"));
         movieDetails = new MovieDetailDataAccessObject(api);
-        DetailInputBoundary interactor = new DetailInteractor(movieDetails, presenter);
+        DetailInputBoundary interactor = new DetailInteractor(movieDetails,
+                presenter);
         movieDetailController = new DetailController(interactor);
 
         if (resultView != null) {
@@ -221,37 +265,44 @@ public class AppBuilder {
         popup.setLocationRelativeTo(null);
 
         //open popup when movie details received
-        viewModel.addPropertyChangeListener(e ->{
+        viewModel.addPropertyChangeListener(e -> {
             popup.setVisible(true);
         });
         return this;
     }
 
     /**
-     * Wires add, view and remove actions to the logged-in account and shared favorites store.
+     * Wires add, view and remove actions to the logged-in account and shared
+     * favorites store.
      *
      * @return this builder
      */
     public AppBuilder addFavoriteUseCase() {
-        Path file = Path.of(System.getProperty("user.home"), ".flicksy", "favorites.json");
-        FavoriteDataAccessObject favorites = new FavoriteDataAccessObject(file.toString());
+        Path file = Path.of(System.getProperty("user.home"), ".flicksy",
+                "favorites.json");
+        FavoriteDataAccessObject favorites = new FavoriteDataAccessObject(
+                file.toString());
         FavoriteViewModel model = new FavoriteViewModel();
         FavoriteController controller = new FavoriteController(
-                new FavoriteInteractor(favorites, new FavoritePresenter(model)));
+                new FavoriteInteractor(favorites, new FavoritePresenter(
+                        model)));
         addFavorite = (movieId, title) -> {
-            controller.addFavorite(loggedInViewModel.getState().getUsername(), movieId, title);
+            controller.addFavorite(loggedInViewModel.getState().getUsername(),
+                    movieId, title);
             return model.getState().getMessage();
         };
-        FavoritePosterDataAccessObject favoritePosters = new FavoritePosterDataAccessObject(
-                System.getenv("TMDB_ACCESS_TOKEN"));
+        FavoritePosterDataAccessObject favoritePosters =
+                new FavoritePosterDataAccessObject(
+                        System.getenv("TMDB_ACCESS_TOKEN"));
         favoritesPage = new FavoritesPageView(favorites::getFavoriteMovieIds,
                 id -> {
                     Movie movie = favoritePosters.getMovieById(id);
                     if (movie == null) {
                         return favoriteMovies.get(id);
                     }
-                    FavoritesPageView.MovieInfo fresh = new FavoritesPageView.MovieInfo(
-                            movie.getName(), movie.getPosterPath());
+                    FavoritesPageView.MovieInfo fresh =
+                            new FavoritesPageView.MovieInfo(
+                                    movie.getName(), movie.getPosterPath());
                     favoriteMovies.put(id, fresh);
                     return fresh;
                 }, favorites::removeWithUndo);
@@ -273,43 +324,58 @@ public class AppBuilder {
     }
 
     /**
-     * Wires the Display Watchlist and Manage Watchlist Use Cases
+     * Wires the Display Watchlist and Manage Watchlist Use Cases.
      * @return this builder for chaining additional configuration methods
      */
     public AppBuilder addWatchlistUseCases() {
-        File file = new File(System.getProperty("user.home"), ".flicksy/watchlist.json");
+        File file = new File(System.getProperty("user.home"),
+                ".flicksy/watchlist.json");
         file.getParentFile().mkdirs();
-        WatchlistDataAccessObject dataAccess = new WatchlistDataAccessObject(file.getPath());
+        WatchlistDataAccessObject dataAccess = new WatchlistDataAccessObject(
+                file.getPath());
 
         //display watchlist
-        DisplayWatchlistViewModel displayWatchlistViewModel = new DisplayWatchlistViewModel();
-        DisplayWatchlistOutputBoundary displayPresenter = new DisplayWatchlistPresenter(displayWatchlistViewModel);
-        DisplayWatchlistInputBoundary displayInteractor = new DisplayWatchlistInteractor(dataAccess, displayPresenter);
-        displayWatchlistController = new DisplayWatchlistController(displayInteractor);
+        DisplayWatchlistViewModel displayWatchlistViewModel =
+                new DisplayWatchlistViewModel();
+        DisplayWatchlistOutputBoundary displayPresenter =
+                new DisplayWatchlistPresenter(displayWatchlistViewModel);
+        DisplayWatchlistInputBoundary displayInteractor =
+                new DisplayWatchlistInteractor(dataAccess, displayPresenter);
+        displayWatchlistController = new DisplayWatchlistController(
+                displayInteractor);
 
-        WatchlistPageView watchlistView = new WatchlistPageView(displayWatchlistViewModel);
+        WatchlistPageView watchlistView = new WatchlistPageView(
+                displayWatchlistViewModel);
         watchlistView.setDisplayWatchlistController(displayWatchlistController);
 
         //page + back button
         JButton backButton = new JButton("Back");
-        backButton.addActionListener(e -> cardLayout.show(views, watchlistReturnView));
+        backButton.addActionListener(e -> cardLayout.show(views,
+                watchlistReturnView));
         JPanel watchlistPage = new JPanel(new BorderLayout());
         watchlistPage.add(backButton, BorderLayout.NORTH);
         watchlistPage.add(watchlistView, BorderLayout.CENTER);
         views.add(watchlistPage, DisplayWatchlistViewModel.VIEW_NAME);
 
         //manage watchlist (add + remove)
-        ManageWatchlistViewModel manageViewModel = new ManageWatchlistViewModel();
-        ManageWatchlistOutputBoundary managePresenter = new ManageWatchlistPresenter(manageViewModel);
+        ManageWatchlistViewModel manageViewModel =
+                new ManageWatchlistViewModel();
+        ManageWatchlistOutputBoundary managePresenter =
+                new ManageWatchlistPresenter(manageViewModel);
         ManageWatchlistInputBoundary manageInteractor =
-                new ManageWatchlistInteractor(dataAccess, managePresenter, new WatchlistMovieFactory());
-        manageWatchlistController = new ManageWatchlistController(manageInteractor);
+                new ManageWatchlistInteractor(dataAccess, managePresenter,
+                        new WatchlistMovieFactory());
+        manageWatchlistController = new ManageWatchlistController(
+                manageInteractor);
         watchlistView.setManageWatchlistController(manageWatchlistController);
 
-        //show confirmation / error after "Add to Watchlist" or "Remove" is clicked
-        manageViewModel.addListener(state -> JOptionPane.showMessageDialog(views, state.getMessage(),
+        // show confirmation / error after "Add to Watchlist" or "Remove" is
+        // clicked
+        manageViewModel.addListener(state -> JOptionPane.showMessageDialog(
+                views, state.getMessage(),
                 "Watchlist", state.isSuccess()
-                        ? JOptionPane.INFORMATION_MESSAGE : JOptionPane.WARNING_MESSAGE));
+                        ? JOptionPane.INFORMATION_MESSAGE
+                        : JOptionPane.WARNING_MESSAGE));
         return this;
     }
 
@@ -319,58 +385,67 @@ public class AppBuilder {
             return;
         }
         watchlistReturnView = returnView;
-        displayWatchlistController.execute(loggedInViewModel.getState().getUsername());
+        displayWatchlistController.execute(
+                loggedInViewModel.getState().getUsername());
         cardLayout.show(views, DisplayWatchlistViewModel.VIEW_NAME);
     }
 
     /**
-     * Wires the Logout Use Case and stores its controller
+     * Wires the Logout Use Case and stores its controller.
      * @return this builder for chaining additional configuration methods
      */
-    public AppBuilder addLogoutUseCase(){
-        LogoutPresenter presenter = new LogoutPresenter(viewManagerModel, loggedInViewModel, loginViewModel);
-        LogoutInputBoundary interactor = new LogoutInteractor(userDataAccess, presenter);
+    public AppBuilder addLogoutUseCase() {
+        LogoutPresenter presenter = new LogoutPresenter(viewManagerModel,
+                loggedInViewModel, loginViewModel);
+        LogoutInputBoundary interactor = new LogoutInteractor(userDataAccess,
+                presenter);
         logoutController = new LogoutController(interactor);
         return this;
     }
 
     /**
-     * Wires the Reviews Use Case and its popup view
+     * Wires the Reviews Use Case and its popup view.
      * @return this builder for chaining additional configuration methods
      */
-    public AppBuilder addCommentsAndRatingsUseCase(){
-        CommentsAndRatingsViewModel viewModel = new CommentsAndRatingsViewModel();
-        CommentsAndRatingsPresenter presenter = new CommentsAndRatingsPresenter(viewModel);
+    public AppBuilder addCommentsAndRatingsUseCase() {
+        CommentsAndRatingsViewModel viewModel =
+                new CommentsAndRatingsViewModel();
+        CommentsAndRatingsPresenter presenter =
+                new CommentsAndRatingsPresenter(viewModel);
         GetMovieData api = new GetMovieData(System.getenv("TMDB_ACCESS_TOKEN"));
-        CommentsAndRatingsDataAccessObject dataAccess = new CommentsAndRatingsDataAccessObject(api);
+        CommentsAndRatingsDataAccessObject dataAccess =
+                new CommentsAndRatingsDataAccessObject(api);
 
-        CommentsAndRatingsInputBoundary interactor = new CommentsAndRatingsInteractor(dataAccess, presenter);
+        CommentsAndRatingsInputBoundary interactor =
+                new CommentsAndRatingsInteractor(dataAccess, presenter);
         reviewsController = new CommentsAndRatingsController(interactor);
-        CommentsAndRatingsView reviewsView = new CommentsAndRatingsView(viewModel, reviewsController);
+        CommentsAndRatingsView reviewsView = new CommentsAndRatingsView(
+                viewModel, reviewsController);
 
         //reviews pop up
         JDialog popup = new JDialog();
         popup.setTitle("Movie Reviews");
         popup.add(reviewsView);
 
-        popup.setSize(1000,700);
+        popup.setSize(1000, 700);
         popup.setLocationRelativeTo(null);
 
         //show popup when reviews are updated
-        viewModel.addListener(() -> {popup.setVisible(true);
+        viewModel.addListener(() -> {
+            popup.setVisible(true);
         });
         return this;
     }
 
     /**
-     * Builds the main Flicksy application window and selects the initial ciew
+     * Builds the main Flicksy application window and selects the initial ciew.
      * @return the assembled main application frame
      */
-    public JFrame build(){
+    public JFrame build() {
         JFrame application = new JFrame("Flicksy Search");
         application.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         application.setContentPane(views);
-        application.setSize(1000,700);
+        application.setSize(1000, 700);
         application.setLocationRelativeTo(null);
 
         viewManagerModel.setState(LoginViewModel.VIEW_NAME);

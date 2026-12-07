@@ -282,7 +282,7 @@ Login Use Case:
 <img width="805" height="497" alt="login" src="https://github.com/user-attachments/assets/18a48e7f-a98a-43ce-bbff-b0ae3385d9b1" />
 
 
-Logout Use Case:
+logout Use Case:
 
 <img width="837" height="350" alt="logout" src="https://github.com/user-attachments/assets/c5d32c9a-41a1-4c90-9c62-d845058c6d38" />
 
@@ -440,18 +440,18 @@ User ->> DetailInteractor : execute
 activate DetailInteractor
 DetailInteractor ->> DetailDataAccessInterface : getMovieById
 activate DetailDataAccessInterface
-DetailDataAccessInterface ->> MovieDetailInteractorTest$3 : getMovieById
-activate MovieDetailInteractorTest$3
-MovieDetailInteractorTest$3 -->> DetailDataAccessInterface : #32; 
-deactivate MovieDetailInteractorTest$3
+DetailDataAccessInterface ->> moviedetailinteractortest$3 : getMovieById
+activate moviedetailinteractortest$3
+moviedetailinteractortest$3 -->> DetailDataAccessInterface : #32; 
+deactivate moviedetailinteractortest$3
 DetailDataAccessInterface -->> DetailInteractor : #32; 
 deactivate DetailDataAccessInterface
 DetailInteractor ->> DetailOutputBoundary : prepareFailView
 activate DetailOutputBoundary
-DetailOutputBoundary ->> MovieDetailInteractorTest$2 : prepareFailView
-activate MovieDetailInteractorTest$2
-MovieDetailInteractorTest$2 -->> DetailOutputBoundary : #32; 
-deactivate MovieDetailInteractorTest$2
+DetailOutputBoundary ->> moviedetailinteractortest$2 : prepareFailView
+activate moviedetailinteractortest$2
+moviedetailinteractortest$2 -->> DetailOutputBoundary : #32; 
+deactivate moviedetailinteractortest$2
 DetailOutputBoundary -->> DetailInteractor : #32; 
 deactivate DetailOutputBoundary
 DetailInteractor ->> DetailDataAccessInterface : getNetflixUrl
@@ -796,15 +796,15 @@ LoginOutputData -->> LoginInteractor : #32;
 deactivate LoginOutputData
 LoginInteractor ->> LoginOutputBoundary : prepareSuccessView
 activate LoginOutputBoundary
-LoginOutputBoundary ->> Logout$1 : prepareSuccessView
-activate Logout$1
-Logout$1 -->> LoginOutputBoundary : #32; 
-deactivate Logout$1
+LoginOutputBoundary ->> logout$1 : prepareSuccessView
+activate logout$1
+logout$1 -->> LoginOutputBoundary : #32; 
+deactivate logout$1
 LoginOutputBoundary -->> LoginInteractor : #32; 
 deactivate LoginOutputBoundary
 deactivate LoginInteractor
 ```
-### Logout
+### logout
 ```mermaid
 sequenceDiagram
 actor User

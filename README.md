@@ -1281,14 +1281,15 @@ Prerequisites:
 2. IntelliJ IDEA
 3. Maven
 4. TMDB API Read Access Token
-5. Internet connection
+6. Internet connection
+
 
 Setup Instructions:
 1. Clone the repository to your local repository
 2. open the project in IntelliJ IDEA
 3. Load the maven project to install all required dependencies
-4. Obtain an API Read Access token from TMDB
-5. Navigate to Rune -> Edit Configurations in IntelliJ IDEA and configure the TMDB token as an environment variable
+4. Obtain an API Read Access token from TMDB: https://developer.themoviedb.org/reference/getting-started
+5. Navigate to Rune -> Edit Configurations in IntelliJ IDEA and configure the TMDB token as an environment variable, TMDB_ACCESS_TOKEN=[place your TMDB token here]
 6. Locate and run Main.java file to launch Flicksy
 7. Application is now ready to use
 
